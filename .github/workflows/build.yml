@@ -1,0 +1,23 @@
+name: Build chomp.exe
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Compile
+        shell: cmd
+        run: gcc chomp.c -o chomp.exe -static
+
+      - name: Upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: chomp-windows
+          path: chomp.exe
